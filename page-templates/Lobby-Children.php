@@ -246,12 +246,12 @@ height: 210px !important;
         </style>
         <div class="whatsapp-banner">
             <a href="<?php echo esc_url($whatsapp_link); ?>" target="_blank">
-                <img src="<?php echo esc_url($whatsapp_image_mobile); ?>" alt="WhatsApp Mobile Banner" style=" max-width: 100%;" >
+                <img src="<?php echo esc_url($whatsapp_image_mobile); ?>" alt="WhatsApp Mobile Banner" style="display: block; width: 100%; max-width: 100%; height: auto;" >
             </a>
         </div>
         <div class="whatsapp-banner-desktop">
             <a href="<?php echo esc_url($whatsapp_link); ?>">
-                <img src="<?php echo esc_url($whatsapp_image); ?>" alt="WhatsApp Desktop Banner" style=" max-width: 100%;">
+                <img src="<?php echo esc_url($whatsapp_image); ?>" alt="WhatsApp Desktop Banner" style="display: block; width: 100%; max-width: 100%; height: auto;">
             </a>
         </div>
         <?php

@@ -4307,6 +4307,13 @@ margin-left: 15px;
     height: auto;
 }
 
+/* The strip behind the menu (the banner's top padding) in the banner's own
+   blue. Overrides the page's "background_color" field, which is inline. */
+.page-template-Lobby-Children .svg-pc,
+.page-template-Lobby-Children .svg-mobile {
+    background-color: #3d74ff !important;
+}
+
 /* Shesh Besh (he 67375, en 67376, Child-streaming.php): same fix. Only these two
    pages, so the other pages on that template keep their banner as it is. */
 .page-id-67375 .svg-pc img,

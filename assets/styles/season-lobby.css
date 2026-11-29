@@ -108,6 +108,13 @@
 	color: #000;
 }
 
+/* A colour set in the editor (a coloured span around bold words) wins over
+   the black above. */
+.ipo-sl-intro__text [style*="color"] strong,
+.ipo-sl-intro__text [style*="color"] b {
+	color: inherit;
+}
+
 /* Bottom text: the intro's look. Without a title, the text column sits in the
    middle of the page grid. */
 .ipo-sl-outro--centered .ipo-sl-intro__grid {

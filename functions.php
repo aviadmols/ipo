@@ -56,6 +56,7 @@ require_once get_stylesheet_directory() . '/includes/ipo-season-lobby-en.php';
     require_once get_stylesheet_directory() . '/includes/ipo-program-artists.php';
     require_once get_stylesheet_directory() . '/includes/ipo-program-media.php';
     require_once get_stylesheet_directory() . '/includes/ipo-streaming-extra-fields.php';
+    require_once get_stylesheet_directory() . '/includes/ipo-rich-text.php';
     require_once get_stylesheet_directory() . '/includes/ipo-performance.php';
     require_once get_stylesheet_directory() . '/includes/ipo-delay-js.php';
  //  require_once get_stylesheet_directory() . '/includes/acf-event-field.php';

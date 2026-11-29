@@ -8166,3 +8166,50 @@ header.sticky .desktop-menu .menu > li > .sub-menu:after{
 		font-size: 28px;
 	}
 }
+
+/* --------------------------------------------------------------------------
+   Rich text from the editor (ACF WYSIWYG fields and post content) looks on the
+   page the way it does in the editor. includes/ipo-rich-text.php marks it:
+
+   .ipo-rt-color  an element the editor gave a text colour. Its inline colour
+                  already carries !important; these rules make what is inside
+                  it (bold, italic, small…) follow it rather than a template's
+                  "* { color: … !important }", and undo -webkit-text-fill-color,
+                  which paints over colour. The :not(#ipo-rt) adds id weight so
+                  class-based section rules cannot win. Links keep their colour.
+
+   .ipo-rt-list   a <ul>/<ol>. The base reset (assets/styles/style.css) strips
+                  markers, indent and spacing from every list; this puts back
+                  what the editor shows, at class weight, so a template that
+                  styles its own lists still wins.
+   -------------------------------------------------------------------------- */
+.ipo-rt-color:not(#ipo-rt) {
+	-webkit-text-fill-color: currentColor !important;
+}
+
+.ipo-rt-color:not(#ipo-rt) :not(a) {
+	color: inherit !important;
+	-webkit-text-fill-color: currentColor !important;
+}
+
+ul.ipo-rt-list {
+	list-style: disc;
+}
+
+ol.ipo-rt-list {
+	list-style: decimal;
+}
+
+ul.ipo-rt-list ul.ipo-rt-list {
+	list-style-type: circle;
+}
+
+.ipo-rt-list {
+	padding-inline-start: 1.5em;
+	margin-bottom: 1em;
+}
+
+.ipo-rt-list:last-child,
+.ipo-rt-list .ipo-rt-list {
+	margin-bottom: 0;
+}

@@ -1002,8 +1002,12 @@ padding-left: 0px!important;
 		    width: 337px!important;
 	}
 
+[lang="en-US"] body.home .upcoming_area .title.style-1 {
+    height: auto!important;
+    min-height: 125px;
+	}
+
 [lang="en-US"] .upcoming_area .title-rendered .letters {
-    max-width: 240px!important;
     display: flex;
 	    direction: ltr;
     flex-flow: wrap!important;
@@ -2095,6 +2099,16 @@ position: relative;
 
 .title-rendered .letter{
     min-width: 20px;
+}
+
+/* A word's letters stay on one line: animated headings wrap between words, never mid-word */
+.title-rendered .word{
+    display: inline-flex;
+    white-space: nowrap;
+}
+/* every span gets direction:rtl from an inline site rule; English letters run left to right */
+[lang="en-US"] .title-rendered .word{
+    direction: ltr;
 }
 
 .title-rendered{

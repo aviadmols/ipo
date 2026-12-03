@@ -21,10 +21,18 @@ jQuery(document).ready(function($) {
             }
 
 
-            // Split the text inside .letters into spans '.letter'
+            // Split the text inside .letters into spans '.letter' (letters, numbers, apostrophes, spaces).
+            // The letters of each word sit together in a '.word' span that can't break, so on a
+            // narrow screen a heading wraps between words only, never in the middle of one.
             $letters.each(function() {
-                // Replace the text (a-z, numbers, apostrophes and even spaces) with spans like this <span class='letter'>$&</span>
-                $(this).html($(this).text().replace(/([^\x00-\x80]|\w|'| )/g, "<span class='letter'>$&</span>"));
+                var esc = function(c) { return $('<div>').text(c).html(); };
+                var html = $(this).text().replace(/\s+/g, ' ').trim().split(' ').map(function(word) {
+                    var letters = Array.from(word).map(function(c) {
+                        return /[^\x00-\x80]|\w|'/.test(c) ? "<span class='letter'>" + esc(c) + "</span>" : esc(c);
+                    }).join('');
+                    return "<span class='word'>" + letters + "</span>";
+                }).join("<span class='letter letter-space'> </span>");
+                $(this).html(html);
             });
 
             // If RTL is set to false, reverse the order of the letters

@@ -78,9 +78,27 @@ if ($count > 5) {
 
 $calendar_page = get_field('calendar_page', 'option');
 $calendar_url = $calendar_page ? get_permalink($calendar_page) : '#';
+
+// Home page: the first cards come with the page, the rest load in batches while
+// the slider moves (includes/ipo-upcoming-lazy.php, assets/scripts/upcoming-lazy.js).
+$all_programs = $programs;
+$rest_programs = array();
+if ( function_exists( 'ipo_upcoming_split_ids' ) ) {
+    list( $programs, $rest_programs ) = ipo_upcoming_split_ids( $programs );
+}
+$lazy_attrs = '';
+if ( $rest_programs ) {
+    $lazy_attrs = sprintf(
+        ' data-rest-ids="%s" data-cards-url="%s" data-lang="%s" data-batch="%d"',
+        esc_attr( implode( ',', $rest_programs ) ),
+        esc_url( admin_url( 'admin-ajax.php' ) ),
+        esc_attr( (string) apply_filters( 'wpml_current_language', '' ) ),
+        IPO_UPCOMING_BATCH
+    );
+}
 ?>
 
-<section class="upcoming_area section-view pt-75 pb-75" data-items-count="<?php echo $count; ?>" data-items-ids="<?php echo implode(',', $programs); ?>">
+<section class="upcoming_area section-view pt-75 pb-75" data-items-count="<?php echo $count; ?>" data-items-ids="<?php echo implode(',', $all_programs); ?>"<?php echo $lazy_attrs; ?>>
     <div class="container">
         <div class="flex-center height100">
             <div class="row">

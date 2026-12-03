@@ -59,6 +59,7 @@ require_once get_stylesheet_directory() . '/includes/ipo-season-lobby-en.php';
     require_once get_stylesheet_directory() . '/includes/ipo-rich-text.php';
     require_once get_stylesheet_directory() . '/includes/ipo-performance.php';
     require_once get_stylesheet_directory() . '/includes/ipo-delay-js.php';
+    require_once get_stylesheet_directory() . '/includes/ipo-upcoming-lazy.php';
  //  require_once get_stylesheet_directory() . '/includes/acf-event-field.php';
 
     // AJAX modules that might rely on ACF
@@ -123,6 +124,7 @@ if (isset($theme) && is_object($theme)) {
 	$theme->add_script('isotope.pkgd.min');
 	$theme->add_script('plugins');
 	$theme->add_script('main');
+	$theme->add_script('upcoming-lazy'); // home upcoming strip: load the rest of the cards while the slider moves
 	$theme->add_script('scripts-admin',array('admin'=>true));
 	$theme->add_script('splide.min'); // calendar (.calendar-row) + moreConcerts (.moreConcerts-splide)
 	$theme->add_script('sliders-splide');

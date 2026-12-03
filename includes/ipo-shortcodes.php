@@ -453,7 +453,7 @@ function custom_contact_form_shortcode() {
   margin-right: auto;
 }
 
-.form_season input.gform_button {
+.form_season input.gform_button, .form_season button.gform_button {
   background: #2e2e81!important;
   color: rgb(249 195 197)!important;
   border: #2e2e81!important;

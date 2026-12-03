@@ -817,7 +817,7 @@ padding-left: 0px!important;
     transform: scale(-1,1);
 }
 
-[lang="en-US"] .gform_wrapper.gravity-theme .gform_footer input {
+[lang="en-US"] .gform_wrapper.gravity-theme .gform_footer input, [lang="en-US"] .gform_wrapper.gravity-theme .gform_footer button {
 	font-size: 16px;
 }
 
@@ -3343,7 +3343,7 @@ a.musicians-link img {
     font-weight: 400;
 }
 
-.musician-form .gform_wrapper.gravity-theme .gform_footer input{
+.musician-form .gform_wrapper.gravity-theme .gform_footer input, .musician-form .gform_wrapper.gravity-theme .gform_footer button {
       background-color: rgba(0, 0, 0, 1)!important;
     border-radius: 50px;
     font-size: 20px;
@@ -3353,7 +3353,7 @@ a.musicians-link img {
     padding: 1rem 4.5rem;
 }
 
-.musician-form .gform_wrapper.gravity-theme .gform_footer input:hover {
+.musician-form .gform_wrapper.gravity-theme .gform_footer input:hover, .musician-form .gform_wrapper.gravity-theme .gform_footer button:hover {
     background: rgba(249, 195, 196, 1) !important;
     border-color: transparent !important;
     color: rgba(27, 20, 100, 1) !important;
@@ -4610,7 +4610,7 @@ body .img_box.img_Contents .program-schedule .artists:nth-child(2) ul {
     text-decoration: underline;
 }
 
-.contact_form  .gform_wrapper.gravity-theme .gform_footer input {
+.contact_form  .gform_wrapper.gravity-theme .gform_footer input, .contact_form  .gform_wrapper.gravity-theme .gform_footer button {
     background: #000;
     width: 100%;
 }
@@ -5198,7 +5198,7 @@ padding-top: 25px;
 	object-fit: contain;
 }
 
-.gform_wrapper.gravity-theme .gform_footer input {
+.gform_wrapper.gravity-theme .gform_footer input, .gform_wrapper.gravity-theme .gform_footer button {
     margin-bottom: 0px!important;
 }
 
@@ -7372,7 +7372,7 @@ header:not(.sticky) .search-activated .probox {
 .info_widget {
 	width: 100%;
 }
-.gform_wrapper.gravity-theme .gform_footer input {
+.gform_wrapper.gravity-theme .gform_footer input, .gform_wrapper.gravity-theme .gform_footer button {
     display: inline-block;
     font-size: 1.8rem;
     color: rgba(255, 255, 255, 1);
@@ -7386,7 +7386,7 @@ header:not(.sticky) .search-activated .probox {
     margin: auto;
     margin-top: 3rem;
 }
-.gform_wrapper.gravity-theme .gform_footer input:hover {
+.gform_wrapper.gravity-theme .gform_footer input:hover, .gform_wrapper.gravity-theme .gform_footer button:hover {
     background: rgba(249, 195, 196, 1) !important;
     border-color: transparent !important;
     color: rgba(46, 46, 129, 1) !important;

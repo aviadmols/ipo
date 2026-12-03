@@ -3942,7 +3942,7 @@ display: block!important;
     margin-right: 5px;
 }
 
-.gform_wrapper.gravity-theme .gform_footer input {
+.gform_wrapper.gravity-theme .gform_footer input, .gform_wrapper.gravity-theme .gform_footer button {
     margin-top: 5px!important;
 }
 

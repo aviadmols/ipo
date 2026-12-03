@@ -179,7 +179,7 @@ header .search_input {
 		display: block;
 	}
   
-  .gform_wrapper.gravity-theme .gform_footer input {
+  .gform_wrapper.gravity-theme .gform_footer input, .gform_wrapper.gravity-theme .gform_footer button {
     height: 50px!important;
      font-size: 17px!important;
   }

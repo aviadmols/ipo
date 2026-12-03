@@ -2786,6 +2786,11 @@ body .mobile-menu .wpstack-image img {
  body.home .upcoming_area .owl-carousel.owl-drag .owl-item:nth-child(n+5) {
     display: none!important;
   }
+  /* Same 4 cards before the slider script runs (scripts wait for the first touch):
+     without this the phone shows every card stacked and the page jumps on first touch */
+  body.home .upcoming_area .upcoming-slider:not(.owl-loaded) > .loop-program:nth-child(n+5) {
+    display: none!important;
+  }
 
 
   body:not(.home) .upcoming_area .img_box {

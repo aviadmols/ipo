@@ -3,8 +3,11 @@
 if(!isset($month))
 	$month = 'today';
 
+if(!isset($year))
+	$year = 'today';
+
 $calendar = new ipo_calendar();
-$days = $calendar->get_days_html('loop-calendar-horizontal-day',$month);
+$days = $calendar->get_days_html('loop-calendar-horizontal-day',$month,$year);
 
 /*
 $events = $calendar->get_events(array('day'=>'17'));

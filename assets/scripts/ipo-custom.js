@@ -97,18 +97,25 @@ $(document).ready(function() {
         var left = openRight ? (rect.right - 12) : (rect.left - popupWidth + 12);
         left = Math.max(8, Math.min(left, window.innerWidth - popupWidth - 8));
 
-        $popup.css({
-            position: 'fixed',
-            top: top + 'px',
-            left: left + 'px',
-            right: 'auto',
-            bottom: 'auto',
-            transform: 'none',
-            zIndex: 100000,
-            opacity: 1,
-            pointerEvents: 'auto',
-            margin: 0
-        });
+        // Set as !important: ipo-custom.css has `[lang="en-US"] .calendar-hint-popup
+        // { left:-2px !important }`, which still matches the detached popup and
+        // would pin it to the screen's left edge instead of next to the day.
+        var styles = {
+            'position': 'fixed',
+            'top': top + 'px',
+            'left': left + 'px',
+            'right': 'auto',
+            'bottom': 'auto',
+            'transform': 'none',
+            'z-index': '100000',
+            'opacity': '1',
+            'pointer-events': 'auto',
+            'margin': '0'
+        };
+        var el = $popup[0];
+        for (var prop in styles) {
+            el.style.setProperty(prop, styles[prop], 'important');
+        }
     }
 
     function openCalendarPopup($day) {

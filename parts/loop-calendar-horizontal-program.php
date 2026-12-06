@@ -93,7 +93,9 @@ foreach($events as $event){
 		}
 
 	} else {
-	$event_day = date('D', (int) $event_date);
+	// Same source as get_day() uses for Hebrew. $event_date is already formatted
+	// ("19.12.26"), so (int) of it was 19 seconds after 1970 and every card said "Thu".
+	$event_day = date('D', strtotime($event_obj->gf('event_date_time')));
 	}
 
 	

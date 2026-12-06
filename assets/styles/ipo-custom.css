@@ -8227,3 +8227,49 @@ ul.ipo-rt-list ul.ipo-rt-list {
 .ipo-rt-list .ipo-rt-list {
 	margin-bottom: 0;
 }
+
+/* ============================================================
+/* Home calendar strip: switching days (see toggleDaysEvents)
+/* Fade the event list out, swap, fade back in with a short
+/* staggered rise. Replaces the old 1s loader, which pushed the
+/* cards off to the side and made the section jump in height.
+/* ============================================================ */
+
+.ajax-calendar-events {
+	transition: opacity .2s ease;
+}
+
+.ajax-calendar-events.ipo-day-out {
+	opacity: 0;
+}
+
+.ajax-calendar-events.ipo-day-in .loop-calendar-horizontal-event.revealed,
+.ajax-calendar-events.ipo-day-in .events-no-results {
+	animation: ipoDayCardIn .45s ease both;
+}
+
+.ajax-calendar-events.ipo-day-in .slick-track > .revealed:nth-child(2) { animation-delay: .06s; }
+.ajax-calendar-events.ipo-day-in .slick-track > .revealed:nth-child(3) { animation-delay: .12s; }
+.ajax-calendar-events.ipo-day-in .slick-track > .revealed:nth-child(4) { animation-delay: .18s; }
+.ajax-calendar-events.ipo-day-in .slick-track > .revealed:nth-child(n+5) { animation-delay: .24s; }
+
+@keyframes ipoDayCardIn {
+	from { opacity: 0; transform: translateY(14px); }
+	to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ajax-calendar-events,
+	.ajax-calendar-events.ipo-day-in .loop-calendar-horizontal-event.revealed,
+	.ajax-calendar-events.ipo-day-in .events-no-results {
+		transition: none;
+		animation: none;
+	}
+}
+
+/* Today's number stays visible in the strip when another day is selected.
+   `.current-day label>span { color:#fff !important }` is for when today is the
+   selected black square; on the white background it made today disappear. */
+.calendar_area .numCount li.current-day:not(.active) label > span {
+	color: #000 !important;
+}

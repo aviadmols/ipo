@@ -39,24 +39,7 @@ $filters    = count( $categories ) > 1;
 	<?php else : ?>
 
 		<div class="ipo-cat-bar">
-			<div class="ipo-cat-bar__views" role="group" aria-label="<?php echo esc_attr( ipo_products_t( 'גודל תצוגה', 'Grid size' ) ); ?>">
-				<button type="button" data-view="large" aria-pressed="false" aria-label="<?php echo esc_attr( ipo_products_t( 'תמונות גדולות', 'Large images' ) ); ?>">
-					<svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg>
-				</button>
-				<button type="button" data-view="small" aria-pressed="true" aria-label="<?php echo esc_attr( ipo_products_t( 'תמונות קטנות', 'Small images' ) ); ?>">
-					<svg viewBox="0 0 18 18" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 0h4v4H0zM7 0h4v4H7zM14 0h4v4h-4zM0 7h4v4H0zM7 7h4v4H7zM14 7h4v4h-4zM0 14h4v4H0zM7 14h4v4H7zM14 14h4v4h-4z"/></svg>
-				</button>
-			</div>
 			<p class="ipo-cat-bar__count" aria-live="polite"><?php echo esc_html( ipo_products_count_text( count( $products ) ) ); ?></p>
-			<label class="ipo-cat-bar__sort">
-				<span class="ipo-cat-sr"><?php echo esc_html( ipo_products_t( 'מיון המוצרים', 'Sort products' ) ); ?></span>
-				<select>
-					<option value="index"><?php echo esc_html( ipo_products_t( 'מומלצים', 'Featured' ) ); ?></option>
-					<option value="new"><?php echo esc_html( ipo_products_t( 'חדש ביותר', 'Newest' ) ); ?></option>
-					<option value="az"><?php echo esc_html( ipo_products_t( 'לפי שם, א–ת', 'Name, A–Z' ) ); ?></option>
-					<option value="za"><?php echo esc_html( ipo_products_t( 'לפי שם, ת–א', 'Name, Z–A' ) ); ?></option>
-				</select>
-			</label>
 		</div>
 
 		<div class="ipo-cat-layout<?php echo $filters ? ' has-filters' : ''; ?>">
@@ -73,10 +56,10 @@ $filters    = count( $categories ) > 1;
 				</div>
 			<?php endif; ?>
 
-			<ul class="ipo-cat-grid" data-view="small">
+			<ul class="ipo-cat-grid">
 				<?php
-				foreach ( $products as $index => $product ) {
-					ipo_products_render_card( $product, $index );
+				foreach ( $products as $product ) {
+					ipo_products_render_card( $product );
 				}
 				?>
 			</ul>

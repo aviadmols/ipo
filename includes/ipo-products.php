@@ -208,7 +208,6 @@ function ipo_products_get() {
 		$products[] = array(
 			'id'      => $post->ID,
 			'title'   => get_the_title( $post ),
-			'date'    => (int) get_post_time( 'U', true, $post ),
 			'price'   => trim( (string) get_post_meta( $post->ID, IPO_PRODUCT_PRICE, true ) ),
 			'images'  => array_values( array_unique( array_filter( $images, 'wp_attachment_is_image' ) ) ),
 			'text'    => wpautop( wptexturize( do_shortcode( $post->post_content ) ) ),
@@ -249,7 +248,7 @@ function ipo_products_categories( $products ) {
  * One product on the grid, and its quick view content in a <template>: nothing
  * in there loads until the script copies it into the dialog.
  */
-function ipo_products_render_card( $product, $index ) {
+function ipo_products_render_card( $product ) {
 	$dom_id = 'product-' . $product['id'];
 	$sizes  = '(max-width: 767px) 50vw, (max-width: 1199px) 33vw, 420px';
 	$first  = isset( $product['images'][0] ) ? $product['images'][0] : 0;
@@ -257,9 +256,6 @@ function ipo_products_render_card( $product, $index ) {
 	?>
 	<li class="ipo-cat-card<?php echo $second ? ' has-second' : ''; ?>"
 		id="<?php echo esc_attr( $dom_id ); ?>"
-		data-index="<?php echo (int) $index; ?>"
-		data-date="<?php echo (int) $product['date']; ?>"
-		data-title="<?php echo esc_attr( wp_strip_all_tags( $product['title'] ) ); ?>"
 		data-cats="<?php echo esc_attr( implode( ' ', wp_list_pluck( $product['terms'], 'term_id' ) ) ); ?>">
 
 		<div class="ipo-cat-card__media">

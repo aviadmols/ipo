@@ -1,9 +1,9 @@
 /**
- * Product catalog (page-templates/products-catalog.php): category filter, sort,
- * grid size, and the quick view with previous / next between products.
+ * Product catalog (page-templates/products-catalog.php): category filter,
+ * and the quick view with previous / next between products.
  *
  * Each card holds its quick view in a <template>. Previous / next follow the
- * grid as it is shown: filtered and sorted. The open product is in the address
+ * grid as it is shown, filtered or not. The open product is in the address
  * (#product-123), so it can be shared as a link.
  */
 (function () {
@@ -22,30 +22,9 @@
 		return cards.filter(function (card) { return !card.hidden; });
 	}
 
-	/* ------------------------------------------------------------ Grid size */
-
-	function setView(view) {
-		grid.dataset.view = view;
-		each('[data-view][aria-pressed]', function (button) {
-			button.setAttribute('aria-pressed', String(button.dataset.view === view));
-		});
-	}
-
-	each('[data-view][aria-pressed]', function (button) {
-		button.addEventListener('click', function () {
-			setView(button.dataset.view);
-			try { localStorage.setItem('ipoCatView', button.dataset.view); } catch (e) {}
-		});
-	});
-
-	try {
-		if (localStorage.getItem('ipoCatView') === 'large') { setView('large'); }
-	} catch (e) {}
-
-	/* ----------------------------------------------------- Filter and sort */
+	/* -------------------------------------------------------------- Filter */
 
 	var count = root.querySelector('.ipo-cat-bar__count');
-	var select = root.querySelector('.ipo-cat-bar__sort select');
 
 	function filter(cat) {
 		cards.forEach(function (card) {
@@ -61,21 +40,6 @@
 	each('[data-cat]', function (button) {
 		button.addEventListener('click', function () { filter(button.dataset.cat); });
 	});
-
-	var order = {
-		index: function (a, b) { return a.dataset.index - b.dataset.index; },
-		'new': function (a, b) { return b.dataset.date - a.dataset.date || order.index(a, b); },
-		az: function (a, b) { return a.dataset.title.localeCompare(b.dataset.title, document.documentElement.lang); },
-		za: function (a, b) { return order.az(b, a); }
-	};
-
-	function sort() {
-		cards.sort(order[select.value] || order.index).forEach(function (card) { grid.appendChild(card); });
-	}
-
-	select.addEventListener('change', sort);
-	// The browser may restore an earlier choice on back / reload.
-	if (select.value !== 'index') { sort(); }
 
 	/* ---------------------------------------------------------- Quick view */
 

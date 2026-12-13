@@ -9,7 +9,8 @@
  * - DOMContentLoaded / load listeners added while replaying are collected and
  *   fired once everything ran, so jQuery(window).on('load') and friends work.
  * - A click made before the scripts are ready is held and replayed afterwards,
- *   so the first tap on the mobile menu is not lost.
+ *   so the first tap on the mobile menu is not lost. Inside [data-ipo-live] the
+ *   script already runs, so clicks there go through at once.
  */
 (function () {
 	var EVENTS = ['keydown', 'mousedown', 'mousemove', 'touchstart', 'touchmove', 'touchend', 'wheel'];
@@ -59,6 +60,7 @@
 
 	window.addEventListener('click', function (e) {
 		if (done || !e.isTrusted) return;
+		if (e.target.closest && e.target.closest('[data-ipo-live]')) { start(); return; }
 		e.preventDefault();
 		e.stopImmediatePropagation();
 		heldClicks.push(e.target);

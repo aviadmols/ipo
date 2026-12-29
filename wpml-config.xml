@@ -10,5 +10,8 @@
 		<custom-field action="translate">_ipo_product_price</custom-field>
 		<custom-field action="translate">_ipo_product_details</custom-field>
 		<custom-field action="copy">_ipo_product_gallery</custom-field>
+		<!-- Video page (includes/ipo-video-page.php) -->
+		<custom-field action="copy">_ipo_video_url</custom-field>
+		<custom-field action="translate">_ipo_video_subtitle</custom-field>
 	</custom-fields>
 </wpml-config>

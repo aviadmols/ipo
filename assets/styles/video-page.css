@@ -64,13 +64,17 @@
 	left: 50%;
 	width: 100px;
 	height: 100px;
-	fill: none;
-	stroke: #fff;
-	stroke-width: 2.5;
-	stroke-linejoin: round;
-	filter: drop-shadow(0 0 3px rgba(0, 0, 0, .6));
 	transform: translate(-50%, -50%);
 	transition: transform .25s ease;
+}
+
+/* See-through, so the names on the picture stay readable. */
+.ipo-video__icon circle {
+	fill: rgba(255, 255, 255, .3);
+}
+
+.ipo-video__icon path {
+	fill: rgba(255, 255, 255, .75);
 }
 
 .ipo-video__play:hover .ipo-video__icon {

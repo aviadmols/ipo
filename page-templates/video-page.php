@@ -10,10 +10,13 @@
 
 get_header();
 
+global $theme;
+
 $page_id  = get_the_ID();
 $title    = get_the_title( $page_id );
 $video_id = ipo_video_id( get_post_meta( $page_id, IPO_VIDEO_URL, true ) );
-$subtitle = trim( (string) get_post_meta( $page_id, IPO_VIDEO_SUBTITLE, true ) );
+$texts    = ipo_video_texts( $page_id );
+$home_id  = (int) get_option( 'page_on_front' );
 $english  = defined( 'ICL_LANGUAGE_CODE' ) && 'en' === ICL_LANGUAGE_CODE;
 $play     = ( $english ? 'Play video: ' : 'ניגון הסרטון: ' ) . wp_strip_all_tags( $title );
 ?>
@@ -41,26 +44,38 @@ $play     = ( $english ? 'Play video: ' : 'ניגון הסרטון: ' ) . wp_str
 					?>
 					<img src="<?php echo esc_url( $poster . 'maxresdefault.jpg' ); ?>" data-fallback="<?php echo esc_url( $poster . 'hqdefault.jpg' ); ?>" alt="" width="1280" height="720" fetchpriority="high">
 				<?php } ?>
-				<svg class="ipo-video__icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="50" fill="currentColor"/><path d="M38 27v46l38-23z" fill="#fff"/></svg>
+				<svg class="ipo-video__icon" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48"/><path d="M39 29v42l35-21z"/></svg>
 			</a>
 		</div>
 	<?php endif; ?>
 
-	<div class="ipo-video__body">
-		<h1 class="ipo-video__title"><?php echo esc_html( $title ); ?></h1>
-		<?php if ( '' !== $subtitle ) : ?>
-			<p class="ipo-video__subtitle"><?php echo esc_html( $subtitle ); ?></p>
-		<?php endif; ?>
-		<div class="ipo-video__text">
-			<?php
-			while ( have_posts() ) {
-				the_post();
-				the_content();
-			}
-			?>
+	<?php foreach ( $texts as $lang => $text ) : ?>
+		<div class="ipo-video__body" data-lang="<?php echo esc_attr( $lang ); ?>"<?php echo 'en' === $lang ? ' lang="en-US" dir="ltr"' : ''; ?><?php echo array_key_first( $texts ) === $lang ? '' : ' hidden'; ?>>
+			<?php ipo_video_render_actions( $page_id, $lang, $text['title'], count( $texts ) > 1 ); ?>
+			<h1 class="ipo-video__title"><?php echo esc_html( $text['title'] ); ?></h1>
+			<?php if ( '' !== $text['subtitle'] ) : ?>
+				<p class="ipo-video__subtitle"><?php echo esc_html( $text['subtitle'] ); ?></p>
+			<?php endif; ?>
+			<div class="ipo-video__text">
+				<?php
+				if ( isset( $text['content'] ) ) {
+					echo wp_kses_post( $text['content'] );
+				} else {
+					while ( have_posts() ) {
+						the_post();
+						the_content();
+					}
+				}
+				?>
+			</div>
 		</div>
-	</div>
+	<?php endforeach; ?>
 
+</div>
+
+<?php // The home page's carousel. Its English one is taken from the English home page when the visitor switches. ?>
+<div class="ipo-video-upcoming"<?php echo isset( $texts['en'], $texts['he'] ) ? ' data-en-home="' . esc_url( apply_filters( 'wpml_permalink', home_url( '/' ), 'en' ) ) . '"' : ''; ?>>
+	<?php $theme->the_part( 'section-upcoming', array( 'source_id' => $home_id ) ); ?>
 </div>
 
 <?php get_footer(); ?>

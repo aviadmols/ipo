@@ -1,8 +1,9 @@
 /* Home page "upcoming" strip: the page renders only the first program cards;
    the rest (data-rest-ids on the section) are fetched a batch at a time while
    the visitor moves through the slider. Server side: includes/ipo-upcoming-lazy.php */
-jQuery(function ($) {
-    var $section = $('.upcoming_area[data-rest-ids]');
+// Also called for a strip that is added later (assets/scripts/video-page.js).
+window.ipoUpcomingLazy = function ($section) {
+    var $ = jQuery;
     if (!$section.length) return;
 
     var $slider = $section.find('.upcoming-slider').first();
@@ -49,4 +50,8 @@ jQuery(function ($) {
         var size = (e.page && e.page.size) || 4;
         if (e.item.index + size * 2 >= e.item.count) loadMore();
     });
+};
+
+jQuery(function ($) {
+    window.ipoUpcomingLazy($('.upcoming_area[data-rest-ids]').first());
 });

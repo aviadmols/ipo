@@ -2,6 +2,11 @@
 
 global $theme;
 
+/* The strip's texts and rules come from the current page. A page that shows the
+   home page's strip passes the home page's ID (page-templates/video-page.php). */
+$source_id = isset( $source_id ) ? (int) $source_id : 0;
+$field_id  = $source_id ? $source_id : false;
+
 /* האזור "אירועים קרובים" במסך "תוכניות מקושרות" שתחת תפריט Event Table.
    הרצועה הזו יושבת בדף הבית ובעמודי הלובי, ולכל עמוד יכולה להיות שם הגדרה
    משלו — לכן מזהה העמוד עובר הלאה.
@@ -15,8 +20,8 @@ $programs = function_exists( 'ipo_related_programs_get_ids' )
     ? ipo_related_programs_get_ids(
         'home_upcoming',
         array(
-            'post_id'     => get_queried_object_id(),
-            'manual_pick' => get_field( 'upcoming_selected_programs' ),
+            'post_id'     => $source_id ? $source_id : get_queried_object_id(),
+            'manual_pick' => get_field( 'upcoming_selected_programs', $field_id ),
         )
     )
     : array();
@@ -106,9 +111,9 @@ if ( $rest_programs ) {
 					   <div class="title style-1 pb-75">
                                     <h2 class="lette-sapce-10 ml10 animate-letters" >
  <span class="text-wrapper">
-   <span class="letters"><?php the_field('upcoming_title'); ?></span></span></h2>
+   <span class="letters"><?php the_field('upcoming_title', $field_id); ?></span></span></h2>
                                     <h3 class="sub-title-simpler" data-aos="fade-in" data-aos-duration="400"  data-aos-delay="1500">
-									<?php the_field('upcoming_subtitle'); ?>
+									<?php the_field('upcoming_subtitle', $field_id); ?>
 									</h3>
                                 </div>  
                 </div>
@@ -127,7 +132,7 @@ $i = 1;
   //if ($i++ == 4) break;
                 }
 
-                $see_more_btn = get_field('upcoming_button');
+                $see_more_btn = get_field('upcoming_button', $field_id);
                 if($see_more_btn){
                     $btn_title = $see_more_btn['title'];
                     $btn_url = $see_more_btn['url'];

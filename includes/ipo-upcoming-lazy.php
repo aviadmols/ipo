@@ -24,14 +24,14 @@ if ( ! defined( 'IPO_UPCOMING_BATCH' ) ) {
 
 /**
  * Split the strip's program ids into the ones rendered with the page and the
- * ones loaded later. Only the home page is split.
+ * ones loaded later. Only the home page and the video page are split.
  *
  * @return array{0: int[], 1: int[]} [ render now, load later ]
  */
 function ipo_upcoming_split_ids( $ids ) {
 	$ids = array_values( (array) $ids );
 
-	if ( ! is_page_template( 'page-templates/template-home.php' ) || count( $ids ) <= IPO_UPCOMING_FIRST_RENDER ) {
+	if ( ! is_page_template( array( 'page-templates/template-home.php', 'page-templates/video-page.php' ) ) || count( $ids ) <= IPO_UPCOMING_FIRST_RENDER ) {
 		return array( $ids, array() );
 	}
 

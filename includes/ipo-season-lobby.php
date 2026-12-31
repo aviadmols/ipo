@@ -650,19 +650,19 @@ function ipo_sl_carousel_script() {
 			var el = els[i];
 			if (el.dataset.mounted === '1') { continue; }
 			el.dataset.mounted = '1';
-			// Highlights: wide cards, and arrows on phones too.
+			// The highlights keep their arrows on phones too.
 			var highlights = el.classList.contains('ipo-sl-splide--highlights');
 			var splide = new Splide(el, {
 				type: 'slide',
 				direction: isEn ? 'ltr' : 'rtl',
-				perPage: highlights ? 2 : 3,
+				perPage: 3,
 				perMove: 1,
 				gap: '40px',
 				pagination: false,
 				arrows: true,
 				speed: 500,
 				breakpoints: {
-					1199: { perPage: highlights ? 1 : 2, gap: '30px' },
+					1199: { perPage: 2, gap: '30px' },
 					767:  { perPage: 1, gap: '16px', arrows: highlights, padding: isEn ? { right: '15%' } : { left: '15%' } }
 				}
 			});

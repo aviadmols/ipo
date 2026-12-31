@@ -490,7 +490,7 @@
 	transform: none;
 }
 
-/* Highlights: two wide cards, the arrows on top at the end of the heading. */
+/* Highlights: the arrows on top, at the end of the heading. */
 .ipo-sl-splide--highlights .ipo-sl-head {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
@@ -512,10 +512,6 @@
 .ipo-sl .ipo-sl-splide--highlights .splide__arrow {
 	position: static;
 	transform: none;
-}
-
-.ipo-sl-splide--highlights:not(.is-initialized) .splide__slide {
-	flex-basis: calc((100% - 40px) / 2);
 }
 
 /* ---------------------------------------------------------------- Laptops */
@@ -575,10 +571,6 @@
 	.ipo-sl-splide:not(.is-initialized) .splide__slide {
 		flex-basis: calc((100% - 40px) / 2);
 	}
-
-	.ipo-sl-splide--highlights:not(.is-initialized) .splide__slide {
-		flex-basis: 100%;
-	}
 }
 
 /* ----------------------------------------------------------------- Mobile */
@@ -631,6 +623,26 @@
 
 	.ipo-sl-head__subtitle {
 		font-size: 14px;
+	}
+
+	/* The highlights' arrows go under the text, right above the cards. */
+	.ipo-sl-splide--highlights .ipo-sl-head {
+		gap: 12px;
+		margin-bottom: 12px;
+	}
+
+	.ipo-sl-splide--highlights .ipo-sl-head__title {
+		grid-column: 1 / -1;
+	}
+
+	.ipo-sl-splide--highlights .splide__arrows {
+		order: 1;
+	}
+
+	/* The next card runs to the edge of the screen: past the side padding of
+	   .ipo-sl-wrap. */
+	.ipo-sl-splide--highlights .splide__track {
+		margin-inline-end: -16px;
 	}
 
 	.ipo-sl-grid {

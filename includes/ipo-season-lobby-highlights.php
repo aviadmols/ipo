@@ -3,9 +3,10 @@
  * Season lobby: the highlights carousel above the main events.
  *
  * Things around the concerts that are not events (an exhibition, a shop): a
- * picture beside a title, a text and a button. The card looks like a main event
- * card (assets/styles/season-lobby.css); the slider is the lobby's own
- * (ipo_sl_carousel_script), with its arrows on top, beside the heading.
+ * picture above a title, a text and a button. The card is the event carousel's
+ * (assets/styles/season-lobby.css), and so is the slider
+ * (ipo_sl_carousel_script), with its arrows on top: beside the heading, and on
+ * phones right above the cards.
  *
  * The section shows only on pages that have slides, so the other lobbies are
  * not affected.
@@ -38,6 +39,32 @@ function ipo_sl_create_highlights_group() {
 
 	if ( ! acf_get_field_group( IPO_SL_HIGHLIGHTS_GROUP ) ) {
 		acf_import_field_group( ipo_sl_highlights_group() );
+	}
+}
+
+/**
+ * Bring the help texts of slide fields that already exist in line with the code,
+ * once. The group lives in the database, so changing
+ * ipo_sl_highlights_slide_fields() alone only affects a new group.
+ */
+const IPO_SL_HIGHLIGHTS_HELP = 'ipo_season_lobby_highlights_help';
+
+add_action( 'admin_init', 'ipo_sl_sync_highlights_help', 20 );
+function ipo_sl_sync_highlights_help() {
+
+	if ( get_option( IPO_SL_HIGHLIGHTS_HELP ) || ! current_user_can( 'manage_options' ) || ! function_exists( 'acf_update_field' ) ) {
+		return;
+	}
+
+	update_option( IPO_SL_HIGHLIGHTS_HELP, 1, false );
+
+	foreach ( ipo_sl_highlights_slide_fields() as $wanted ) {
+		$field = acf_get_field( $wanted['key'] );
+		$help  = isset( $wanted['instructions'] ) ? $wanted['instructions'] : '';
+		if ( $field && ! empty( $field['ID'] ) && $help !== $field['instructions'] ) {
+			$field['instructions'] = $help;
+			acf_update_field( $field );
+		}
 	}
 }
 
@@ -108,7 +135,7 @@ function ipo_sl_highlights_slide_fields() {
 			'type'          => 'image',
 			'return_format' => 'id',
 			'preview_size'  => 'medium',
-			'instructions'  => 'לאורך, יחס 3:4.',
+			'instructions'  => 'לרוחב, יחס 5:3.',
 			'wrapper'       => array( 'width' => '50' ),
 		),
 		array(
@@ -118,7 +145,7 @@ function ipo_sl_highlights_slide_fields() {
 			'type'          => 'image',
 			'return_format' => 'id',
 			'preview_size'  => 'medium',
-			'instructions'  => 'לרוחב, יחס 5:3. ריק = התמונה הרגילה.',
+			'instructions'  => 'ריק = התמונה הרגילה.',
 			'wrapper'       => array( 'width' => '50' ),
 		),
 		array(
@@ -196,12 +223,12 @@ function ipo_sl_render_highlights( $page_id ) {
 }
 
 /**
- * One slide: the main event card, with a title and free text.
+ * One slide: the event carousel's card, with a title and free text.
  */
 function ipo_sl_render_highlight( $slide ) {
 	$picture = ipo_sl_picture( ipo_sl_image_id( $slide['image'] ), ipo_sl_image_id( $slide['image_mobile'] ), $slide['title'] );
 	?>
-	<article class="ipo-sl-card ipo-sl-card--featured">
+	<article class="ipo-sl-card ipo-sl-card--carousel">
 
 		<?php if ( $picture ) : ?>
 			<div class="ipo-sl-card__media"><?php echo $picture; // phpcs:ignore WordPress.Security.EscapeOutput -- built from wp_get_attachment_image ?></div>

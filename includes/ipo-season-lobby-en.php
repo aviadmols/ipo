@@ -74,20 +74,16 @@ function ipo_sl_create_english_page() {
 
 	// Every field of the Hebrew page (the template and the ACF fields with
 	// their field references), the texts in English.
-	foreach ( get_post_meta( $source->ID ) as $key => $values ) {
-		if ( preg_match( '/^_(edit_|wpml|icl|wp_old_)/', $key ) ) {
-			continue;
-		}
-		foreach ( $values as $value ) {
-			$value = maybe_unserialize( $value );
+	ipo_sl_copy_page_fields(
+		$source->ID,
+		$en_id,
+		function ( $value, $key ) {
 			if ( 'sl_intro_text' === $key ) {
-				$value = ipo_sl_en_intro_text();
-			} elseif ( is_string( $value ) && 0 === strpos( $key, 'sl_' ) ) {
-				$value = ipo_sl_en_text( $value );
+				return ipo_sl_en_intro_text();
 			}
-			add_post_meta( $en_id, $key, wp_slash( $value ) );
+			return is_string( $value ) && 0 === strpos( $key, 'sl_' ) ? ipo_sl_en_text( $value ) : $value;
 		}
-	}
+	);
 
 	update_option( IPO_SL_EN_DONE, (int) $en_id, false );
 }

@@ -28,6 +28,7 @@
    typed (see the mobile section). */
 [lang="en-US"] .ipo-sl .ipo-sl-intro__title,
 [lang="en-US"] .ipo-sl .ipo-sl-head__title,
+[lang="en-US"] .ipo-sl .ipo-sl-card__title,
 [lang="en-US"] .ipo-sl .ipo-sl-card__artist-name {
 	text-transform: uppercase;
 }
@@ -226,6 +227,7 @@
 	flex-direction: column;
 }
 
+.ipo-sl .ipo-sl-card__title,
 .ipo-sl-card__artist-name {
 	font-family: 'Mandatory PH', sans-serif;
 	font-weight: 400;
@@ -368,6 +370,21 @@
 	margin-top: 22px;
 }
 
+/* A highlight: a title and free text instead of the event's details. */
+.ipo-sl .ipo-sl-card__title {
+	margin: 0 0 18px;
+}
+
+.ipo-sl-card__text,
+.ipo-sl-card__text p {
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.ipo-sl-card__text p + p {
+	margin-top: 12px;
+}
+
 /* --------------------------------------------- Carousel: image above text */
 
 .ipo-sl-card--carousel {
@@ -473,6 +490,34 @@
 	transform: none;
 }
 
+/* Highlights: two wide cards, the arrows on top at the end of the heading. */
+.ipo-sl-splide--highlights .ipo-sl-head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 20px 24px;
+}
+
+.ipo-sl-splide--highlights .ipo-sl-head__subtitle {
+	grid-column: 1 / -1;
+	max-width: 720px;
+}
+
+.ipo-sl-splide--highlights .splide__arrows {
+	display: flex;
+	grid-column: 2;
+	gap: 16px;
+}
+
+.ipo-sl .ipo-sl-splide--highlights .splide__arrow {
+	position: static;
+	transform: none;
+}
+
+.ipo-sl-splide--highlights:not(.is-initialized) .splide__slide {
+	flex-basis: calc((100% - 40px) / 2);
+}
+
 /* ---------------------------------------------------------------- Laptops */
 
 @media (max-width: 1499px) {
@@ -492,6 +537,7 @@
 		padding: 28px 24px 32px 32px;
 	}
 
+	.ipo-sl .ipo-sl-card__title,
 	.ipo-sl-card__artist-name {
 		font-size: 34px;
 	}
@@ -528,6 +574,10 @@
 
 	.ipo-sl-splide:not(.is-initialized) .splide__slide {
 		flex-basis: calc((100% - 40px) / 2);
+	}
+
+	.ipo-sl-splide--highlights:not(.is-initialized) .splide__slide {
+		flex-basis: 100%;
 	}
 }
 
@@ -616,6 +666,7 @@
 	}
 
 	/* Main cards: small enough for a name to fit half the card on one line. */
+	.ipo-sl .ipo-sl-card__title,
 	.ipo-sl-card__artist-name {
 		font-size: 30px;
 	}

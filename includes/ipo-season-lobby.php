@@ -650,18 +650,20 @@ function ipo_sl_carousel_script() {
 			var el = els[i];
 			if (el.dataset.mounted === '1') { continue; }
 			el.dataset.mounted = '1';
+			// Highlights: wide cards, and arrows on phones too.
+			var highlights = el.classList.contains('ipo-sl-splide--highlights');
 			var splide = new Splide(el, {
 				type: 'slide',
 				direction: isEn ? 'ltr' : 'rtl',
-				perPage: 3,
+				perPage: highlights ? 2 : 3,
 				perMove: 1,
 				gap: '40px',
 				pagination: false,
 				arrows: true,
 				speed: 500,
 				breakpoints: {
-					1199: { perPage: 2, gap: '30px' },
-					767:  { perPage: 1, gap: '16px', arrows: false, padding: isEn ? { right: '15%' } : { left: '15%' } }
+					1199: { perPage: highlights ? 1 : 2, gap: '30px' },
+					767:  { perPage: 1, gap: '16px', arrows: highlights, padding: isEn ? { right: '15%' } : { left: '15%' } }
 				}
 			});
 			splide.on('arrows:mounted', function (prev, next) {
@@ -730,6 +732,25 @@ function ipo_sl_image_id( $value ) {
 	}
 
 	return 0;
+}
+
+/**
+ * Copy the template and every ACF field of a lobby page to another page.
+ * $translate, when given, gets ( value, key ) and returns the value to save.
+ */
+function ipo_sl_copy_page_fields( $from, $to, $translate = null ) {
+	foreach ( get_post_meta( $from ) as $key => $values ) {
+		if ( preg_match( '/^_(edit_|wpml|icl|wp_old_)/', $key ) ) {
+			continue;
+		}
+		foreach ( $values as $value ) {
+			$value = maybe_unserialize( $value );
+			if ( $translate ) {
+				$value = $translate( $value, $key );
+			}
+			add_post_meta( $to, $key, wp_slash( $value ) );
+		}
+	}
 }
 
 function ipo_sl_is_en() {

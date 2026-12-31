@@ -4,8 +4,9 @@
 */
 
 /**
- * Season lobby: banner, intro, a grid of main events and a carousel of more
- * events. Each card fills itself from the chosen event and its program; the
+ * Season lobby: banner, intro, a carousel of highlights
+ * (includes/ipo-season-lobby-highlights.php), a grid of main events and a
+ * carousel of more events. Each event card fills itself from the chosen event and its program; the
  * fields and the card markup are in includes/ipo-season-lobby.php.
  */
 
@@ -57,6 +58,8 @@ $sections = array(
 			</div>
 		</section>
 	<?php endif; ?>
+
+	<?php ipo_sl_render_highlights( $page_id ); ?>
 
 	<?php
 	foreach ( $sections as $prefix => $variant ) :

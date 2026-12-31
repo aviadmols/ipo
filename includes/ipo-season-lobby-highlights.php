@@ -5,7 +5,7 @@
  * Things around the concerts that are not events (an exhibition, a shop): a
  * picture above a title, a text and a button. The card is the event carousel's
  * (assets/styles/season-lobby.css), and so is the slider
- * (ipo_sl_carousel_script), with its arrows right above the cards.
+ * (ipo_sl_carousel_script), with its arrows on phones too, above the cards.
  *
  * The section shows only on pages that have slides, so the other lobbies are
  * not affected.
@@ -198,22 +198,24 @@ function ipo_sl_render_highlights( $page_id ) {
 					<?php if ( $title ) : ?>
 						<h2 class="ipo-sl-head__title"><?php echo esc_html( $title ); ?></h2>
 					<?php endif; ?>
-					<?php // Splide uses these instead of its own; ipo_sl_carousel_script() puts the arrow images in. ?>
-					<div class="splide__arrows">
-						<button class="splide__arrow splide__arrow--prev" type="button"></button>
-						<button class="splide__arrow splide__arrow--next" type="button"></button>
-					</div>
 					<?php if ( $subtitle ) : ?>
 						<div class="ipo-sl-head__subtitle"><?php echo wp_kses_post( $subtitle ); ?></div>
 					<?php endif; ?>
 				</div>
 
-				<div class="splide__track">
-					<ul class="splide__list">
-						<?php foreach ( $slides as $slide ) : ?>
-							<li class="splide__slide"><?php ipo_sl_render_highlight( $slide ); ?></li>
-						<?php endforeach; ?>
-					</ul>
+				<div class="ipo-sl-splide__cards">
+					<?php // Splide uses these instead of its own; ipo_sl_carousel_script() puts the arrow images in. ?>
+					<div class="splide__arrows">
+						<button class="splide__arrow splide__arrow--prev" type="button"></button>
+						<button class="splide__arrow splide__arrow--next" type="button"></button>
+					</div>
+					<div class="splide__track">
+						<ul class="splide__list">
+							<?php foreach ( $slides as $slide ) : ?>
+								<li class="splide__slide"><?php ipo_sl_render_highlight( $slide ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
 				</div>
 
 			</div>

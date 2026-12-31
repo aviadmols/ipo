@@ -5,8 +5,7 @@
  * Things around the concerts that are not events (an exhibition, a shop): a
  * picture above a title, a text and a button. The card is the event carousel's
  * (assets/styles/season-lobby.css), and so is the slider
- * (ipo_sl_carousel_script), with its arrows on top: beside the heading, and on
- * phones right above the cards.
+ * (ipo_sl_carousel_script), with its arrows right above the cards.
  *
  * The section shows only on pages that have slides, so the other lobbies are
  * not affected.

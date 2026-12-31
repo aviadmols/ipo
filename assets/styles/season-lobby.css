@@ -490,23 +490,30 @@
 	transform: none;
 }
 
-/* Highlights: the arrows on top, at the end of the heading. */
+/* Highlights: the arrows at the end of the heading's text, right above the
+   cards. */
 .ipo-sl-splide--highlights .ipo-sl-head {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
-	align-items: center;
+	align-items: end;
 	gap: 20px 24px;
 }
 
-.ipo-sl-splide--highlights .ipo-sl-head__subtitle {
+.ipo-sl-splide--highlights .ipo-sl-head__title {
 	grid-column: 1 / -1;
+}
+
+.ipo-sl-splide--highlights .ipo-sl-head__subtitle {
 	max-width: 720px;
 }
 
 .ipo-sl-splide--highlights .splide__arrows {
 	display: flex;
+	order: 1;
 	grid-column: 2;
 	gap: 16px;
+	/* Into the space under the heading: 12px above the cards. */
+	margin-bottom: -36px;
 }
 
 .ipo-sl .ipo-sl-splide--highlights .splide__arrow {
@@ -625,18 +632,18 @@
 		font-size: 14px;
 	}
 
-	/* The highlights' arrows go under the text, right above the cards. */
+	/* The highlights' arrows get a row of their own under the text. */
 	.ipo-sl-splide--highlights .ipo-sl-head {
 		gap: 12px;
 		margin-bottom: 12px;
 	}
 
-	.ipo-sl-splide--highlights .ipo-sl-head__title {
+	.ipo-sl-splide--highlights .ipo-sl-head__subtitle {
 		grid-column: 1 / -1;
 	}
 
 	.ipo-sl-splide--highlights .splide__arrows {
-		order: 1;
+		margin-bottom: 0;
 	}
 
 	.ipo-sl-grid {

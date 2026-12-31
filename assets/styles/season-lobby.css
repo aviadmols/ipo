@@ -639,12 +639,6 @@
 		order: 1;
 	}
 
-	/* The next card runs to the edge of the screen: past the side padding of
-	   .ipo-sl-wrap. */
-	.ipo-sl-splide--highlights .splide__track {
-		margin-inline-end: -16px;
-	}
-
 	.ipo-sl-grid {
 		gap: 32px;
 	}
@@ -721,6 +715,12 @@
 
 	.ipo-sl .ipo-sl-card__btn {
 		margin-top: 22px;
+	}
+
+	/* The next card runs to the edge of the screen: past the side padding of
+	   .ipo-sl-wrap. */
+	.ipo-sl-splide .splide__track {
+		margin-inline-end: -16px;
 	}
 
 	.ipo-sl-splide:not(.is-initialized) .splide__list {

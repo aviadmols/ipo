@@ -44,9 +44,10 @@ function ipo_sl_create_highlights_group() {
 /**
  * Bring the help texts of slide fields that already exist in line with the code,
  * once. The group lives in the database, so changing
- * ipo_sl_highlights_slide_fields() alone only affects a new group.
+ * ipo_sl_highlights_slide_fields() alone only affects a new group. Bump the
+ * option name to run it again after changing a help text.
  */
-const IPO_SL_HIGHLIGHTS_HELP = 'ipo_season_lobby_highlights_help';
+const IPO_SL_HIGHLIGHTS_HELP = 'ipo_season_lobby_highlights_help_2';
 
 add_action( 'admin_init', 'ipo_sl_sync_highlights_help', 20 );
 function ipo_sl_sync_highlights_help() {
@@ -134,7 +135,7 @@ function ipo_sl_highlights_slide_fields() {
 			'type'          => 'image',
 			'return_format' => 'id',
 			'preview_size'  => 'medium',
-			'instructions'  => 'לרוחב, יחס 5:3.',
+			'instructions'  => 'לרוחב, יחס 2:1. מומלץ 1600×800 פיקסלים.',
 			'wrapper'       => array( 'width' => '50' ),
 		),
 		array(

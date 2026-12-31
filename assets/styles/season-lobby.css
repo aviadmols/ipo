@@ -521,6 +521,12 @@
 	transform: none;
 }
 
+/* A little lower than the event carousel's pictures. The ratio is also in the
+   picture field's help text (ipo-season-lobby-highlights.php). */
+.ipo-sl-splide--highlights .ipo-sl-card__media {
+	aspect-ratio: 2 / 1;
+}
+
 /* ---------------------------------------------------------------- Laptops */
 
 @media (max-width: 1499px) {
